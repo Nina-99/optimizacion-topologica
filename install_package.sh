@@ -7,6 +7,7 @@
 set -euo pipefail
 cd "$(dirname "$0")"
 
+PYTHON_VERSION="3.12"
 VENV_DIR=".venv"
 REQUIREMENTS="requirements.txt"
 APP_PATH="src/tda/app/plataforma_tda_simp.py"
@@ -59,7 +60,8 @@ if [ -d "$VENV_DIR" ]; then
 fi
 
 info "Creando entorno virtual con uv..."
-uv venv "$VENV_DIR"
+uv python install "$PYTHON_VERSION"
+uv venv "$VENV_DIR" --python "$PYTHON_VERSION"
 
 # Configurar rutas del entorno
 VENV_PYTHON="$VENV_DIR/bin/python"

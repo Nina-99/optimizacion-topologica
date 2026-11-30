@@ -1,6 +1,7 @@
 @echo off
 setlocal enabledelayedexpansion
 cd /d "%~dp0"
+chcp 65001 >nul
 
 REM ============================================
 REM build_exe.bat — Generar .exe nativo Windows
@@ -117,6 +118,7 @@ if exist "%VENV_DIR%" (
     rmdir /s /q "%VENV_DIR%"
 )
 echo  Creando nuevo entorno virtual con uv...
+uv python install %PYTHON_VERSION%
 uv venv %VENV_DIR% --python %PYTHON_VERSION%
 if %errorlevel% neq 0 (
     echo [ERROR] No se pudo crear el entorno virtual con uv.

@@ -1,12 +1,14 @@
 @echo off
 setlocal enabledelayedexpansion
 cd /d "%~dp0"
+chcp 65001 >nul
 
 REM ============================================
 REM install_package.bat — Estructura Topológica
 REM Versión 3.0 — Optimizada con uv
 REM ============================================
 
+set PYTHON_VERSION=3.12
 set VENV_DIR=.venv
 set REQUIREMENTS=requirements.txt
 set APP_PATH=src\tda\app\plataforma_tda_simp.py
@@ -57,7 +59,8 @@ if exist "%VENV_DIR%\Scripts\python.exe" (
 )
 
 echo Creando entorno virtual con uv...
-uv venv %VENV_DIR%
+uv python install %PYTHON_VERSION%
+uv venv %VENV_DIR% --python %PYTHON_VERSION%
 
 set VENV_PYTHON=%VENV_DIR%\Scripts\python.exe
 set VENV_STREAMLIT=%VENV_DIR%\Scripts\streamlit.exe
