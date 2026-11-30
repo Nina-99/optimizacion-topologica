@@ -6,7 +6,7 @@ chcp 65001 >nul
 REM ============================================
 REM build_exe.bat — Generar .exe nativo Windows
 REM con streamlit-desktop-app + PyInstaller
-REM Versión 3.1 — Profesional & Optimizada con uv
+REM Versión 3.2 — CRLF y rutas absolutas del script
 REM ============================================
 REM
 REM USO:

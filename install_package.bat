@@ -5,7 +5,7 @@ chcp 65001 >nul
 
 REM ============================================
 REM install_package.bat — Estructura Topológica
-REM Versión 3.0 — Optimizada con uv
+REM Versión 3.1 — Python 3.12 y CRLF
 REM ============================================
 
 set PYTHON_VERSION=3.12
