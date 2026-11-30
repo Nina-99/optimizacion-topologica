@@ -20,6 +20,7 @@ REM SALIDA:
 REM   dist\EstructuraTopologica.exe
 REM ============================================
 
+set PYTHON_VERSION=3.12
 set VENV_DIR=build_venv
 set APP_SCRIPT=src\tda\app\plataforma_tda_simp.py
 set APP_NAME=EstructuraTopologica
@@ -78,8 +79,28 @@ if not exist "src\tda\visualization\leyendas.py" (
     pause
     exit /b 1
 )
+if not exist "src\tda\app\pages\1_H.E.1_Robustez_TDA_vs_Euclidianos.py" (
+    echo [ERROR] Falta la pagina H.E.1 en src\tda\app\pages.
+    pause
+    exit /b 1
+)
+if not exist "src\tda\app\pages\2_H.E.2_Optimizacion_SIMP_Metrica_Compuesta.py" (
+    echo [ERROR] Falta la pagina H.E.2 en src\tda\app\pages.
+    pause
+    exit /b 1
+)
 if not exist "src\tda\app\pages\3_H.G._Hipotesis_General.py" (
     echo [ERROR] Falta la pagina H.G. en src\tda\app\pages.
+    pause
+    exit /b 1
+)
+if not exist "src\img\logoUAGRM.png" (
+    echo [ERROR] Falta src\img\logoUAGRM.png.
+    pause
+    exit /b 1
+)
+if not exist "src\img\Logo-UPI.png" (
+    echo [ERROR] Falta src\img\Logo-UPI.png.
     pause
     exit /b 1
 )
@@ -87,14 +108,14 @@ echo  OK - Archivos del proyecto encontrados
 echo.
 
 REM ─────────── 3. Crear entorno virtual con uv ───────────
-echo === [3/7] Creando entorno virtual (ultra-rapido) ===
+echo === [3/7] Creando entorno virtual con Python %PYTHON_VERSION% ===
 
 if exist "%VENV_DIR%" (
     echo  Eliminando entorno de construcción previo...
     rmdir /s /q "%VENV_DIR%"
 )
 echo  Creando nuevo entorno virtual con uv...
-uv venv %VENV_DIR%
+uv venv %VENV_DIR% --python %PYTHON_VERSION%
 if %errorlevel% neq 0 (
     echo [ERROR] No se pudo crear el entorno virtual con uv.
     pause
