@@ -72,12 +72,12 @@ if not exist "%REQUIREMENTS%" (
     exit /b 1
 )
 if not exist "src\tda\analysis\estados.py" (
-    echo [ERROR] Falta src\tda\analysis\estados.py (vocabulario de estados).
+    echo [ERROR] Falta src\tda\analysis\estados.py - vocabulario de estados.
     pause
     exit /b 1
 )
 if not exist "src\tda\visualization\leyendas.py" (
-    echo [ERROR] Falta src\tda\visualization\leyendas.py (leyendas de figuras).
+    echo [ERROR] Falta src\tda\visualization\leyendas.py - leyendas de figuras.
     pause
     exit /b 1
 )
