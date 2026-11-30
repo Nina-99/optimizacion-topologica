@@ -1,12 +1,11 @@
 @echo off
 setlocal enabledelayedexpansion
 cd /d "%~dp0"
-chcp 65001 >nul
 
 REM ============================================
-REM build_exe.bat — Generar .exe nativo Windows
+REM build_exe.bat - Generar .exe nativo Windows
 REM con streamlit-desktop-app + PyInstaller
-REM Versión 3.2 — CRLF y rutas absolutas del script
+REM Version 3.2 - CRLF y rutas absolutas del script
 REM ============================================
 REM
 REM USO:
@@ -30,7 +29,7 @@ set REQUIREMENTS=requirements.txt
 
 echo.
 echo ============================================================
-echo  GENERADOR DE EJECUTABLE — ESTRUCTURA TOPOLOGICA
+echo  GENERADOR DE EJECUTABLE - ESTRUCTURA TOPOLOGICA
 echo ============================================================
 echo.
 echo  App:      %APP_NAME%
@@ -38,7 +37,7 @@ echo  Script:   %APP_SCRIPT%
 echo  Salida:   dist\%APP_NAME%.exe
 echo.
 
-REM ─────────── 1. Verificar/Instalar uv ───────────
+REM  1. Verificar/Instalar uv 
 echo === [1/7] Verificando Gestor de Paquetes (uv) ===
 
 where uv 2>nul
@@ -57,7 +56,7 @@ if %errorlevel% equ 0 (
 )
 echo.
 
-REM ─────────── 2. Verificar archivos del proyecto ───────────
+REM  2. Verificar archivos del proyecto 
 echo === [2/7] Verificando archivos del proyecto ===
 echo  Directorio: %CD%
 
@@ -110,11 +109,11 @@ if not exist "src\img\Logo-UPI.png" (
 echo  OK - Archivos del proyecto encontrados
 echo.
 
-REM ─────────── 3. Crear entorno virtual con uv ───────────
+REM  3. Crear entorno virtual con uv 
 echo === [3/7] Creando entorno virtual con Python %PYTHON_VERSION% ===
 
 if exist "%VENV_DIR%" (
-    echo  Eliminando entorno de construcción previo...
+    echo  Eliminando entorno de construccion previo...
     rmdir /s /q "%VENV_DIR%"
 )
 echo  Creando nuevo entorno virtual con uv...
@@ -131,7 +130,7 @@ echo.
 set VENV_PYTHON=%VENV_DIR%\Scripts\python.exe
 set VENV_STREAMLIT=%VENV_DIR%\Scripts\streamlit.exe
 
-REM ─────────── 4. Instalar dependencias con uv ───────────
+REM  4. Instalar dependencias con uv 
 echo === [4/7] Instalando dependencias ===
 echo  Sincronizando paquetes...
 echo.
@@ -193,7 +192,7 @@ if exist "OTopologica.jpg" (
 echo  OK - Dependencias instaladas
 echo.
 
-REM ─────────── 5. Buildear .exe ───────────
+REM  5. Buildear .exe 
 echo === [5/7] Construyendo %APP_NAME%.exe ===
 echo  Esto puede tomar varios minutos...
 echo.
@@ -213,7 +212,7 @@ echo  [5a] Detectando matplotlib...
 %VENV_PYTHON% -c "import matplotlib; import os; print(os.path.dirname(matplotlib.matplotlib_fname()))" > nul 2>&1
 if !errorlevel! neq 0 (
     echo [ERROR] matplotlib no esta instalado en el entorno virtual.
-    echo   Esto no deberia ocurrir — revisa requirements.txt.
+    echo   Esto no deberia ocurrir - revisa requirements.txt.
     pause
     exit /b 1
 )
@@ -236,7 +235,7 @@ if !errorlevel! neq 0 (
     exit /b 1
 )
 
-REM ─────────── 6. Limpieza de entorno de construcción ───────────
+REM  6. Limpieza de entorno de construccion 
 echo.
 echo === [6/7] Limpiando entorno de construccion ===
 echo  Eliminando %VENV_DIR%...
@@ -247,10 +246,10 @@ if %errorlevel% equ 0 (
     echo  [WARN] No se pudo eliminar el entorno temporal.
 )
 
-REM ─────────── 7. Mostrar resultado ───────────
+REM  7. Mostrar resultado 
 echo.
 echo ============================================================
-echo  ✅  BUILD EXITOSO
+echo    BUILD EXITOSO
 echo ============================================================
 echo.
 echo  Ejecutable generado:

@@ -1,11 +1,10 @@
 @echo off
 setlocal enabledelayedexpansion
 cd /d "%~dp0"
-chcp 65001 >nul
 
 REM ============================================
-REM install_package.bat — Estructura Topológica
-REM Versión 3.1 — Python 3.12 y CRLF
+REM install_package.bat - Estructura Topologica
+REM Version 3.1 - Python 3.12 y CRLF
 REM ============================================
 
 set PYTHON_VERSION=3.12
@@ -34,7 +33,7 @@ if %errorlevel% equ 0 (
 )
 echo.
 
-REM ─────────── Verificar requirements.txt ───────────
+REM  Verificar requirements.txt 
 echo === Verificando dependencias ===
 if not exist "%REQUIREMENTS%" (
     echo [ERROR] No se encuentra %REQUIREMENTS%
@@ -44,7 +43,7 @@ if not exist "%REQUIREMENTS%" (
 echo OK - %REQUIREMENTS% encontrado
 echo.
 
-REM ─────────── Entorno virtual con uv ───────────
+REM  Entorno virtual con uv 
 echo === Entorno virtual (ultra-rapido) ===
 
 if exist "%VENV_DIR%\Scripts\python.exe" (
@@ -65,7 +64,7 @@ uv venv %VENV_DIR% --python %PYTHON_VERSION%
 set VENV_PYTHON=%VENV_DIR%\Scripts\python.exe
 set VENV_STREAMLIT=%VENV_DIR%\Scripts\streamlit.exe
 
-REM ─────────── Instalar dependencias con uv ───────────
+REM  Instalar dependencias con uv 
 echo.
 echo === Instalando dependencias ===
 echo Sincronizando paquetes...
@@ -97,14 +96,14 @@ if %errorlevel% neq 0 (
     exit /b 1
 )
 
-REM ─────────── Resumen ───────────
+REM  Resumen 
 echo.
 echo ======================================
 echo Instalacion completada exitosamente con uv.
 echo ======================================
 echo.
 
-REM ─────────── Ejecutar app (opcional) ───────────
+REM  Ejecutar app (opcional) 
 if exist "%APP_PATH%" (
     set /p EJECUTAR="^> Ejecutar la app ahora? (s/N): "
     if /i "!EJECUTAR!"=="s" (
