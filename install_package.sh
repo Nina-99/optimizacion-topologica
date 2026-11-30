@@ -5,6 +5,7 @@
 # ============================================
 
 set -euo pipefail
+cd "$(dirname "$0")"
 
 VENV_DIR=".venv"
 REQUIREMENTS="requirements.txt"

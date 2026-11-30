@@ -1,5 +1,6 @@
 @echo off
 setlocal enabledelayedexpansion
+cd /d "%~dp0"
 
 REM ============================================
 REM build_exe.bat — Generar .exe nativo Windows
@@ -57,6 +58,7 @@ echo.
 
 REM ─────────── 2. Verificar archivos del proyecto ───────────
 echo === [2/7] Verificando archivos del proyecto ===
+echo  Directorio: %CD%
 
 if not exist "%APP_SCRIPT%" (
     echo [ERROR] No se encuentra %APP_SCRIPT%
