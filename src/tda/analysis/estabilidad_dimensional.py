@@ -39,6 +39,7 @@ from tda.analysis.calibracion import (
 )
 from tda.analysis.stability import hausdorff_distance
 from tda.core.topology import bottleneck_distance
+from tda.paths import data_dir
 from tda.processing.sampling import (
     CATALOGO_CORREGIDO, ORDEN_CALIBRACION, compute_diameter, generar_corregida,
     incrustar,
@@ -55,9 +56,8 @@ UMBRAL_ACEPTABLE = 0.95           # q* = mayor q con acierto ≥ 0.95
 
 # Caché en disco: la corrida completa son ~1 700 réplicas (~3 min en paralelo),
 # inviable dentro de Streamlit. La app y el CLI leen estos CSV.
-_PROJECT_ROOT = Path(__file__).resolve().parents[3]
-RUTA_REPLICAS = _PROJECT_ROOT / "data" / "figuras" / "fig52_replicas.csv"
-RUTA_Q0 = _PROJECT_ROOT / "data" / "figuras" / "fig52_q0.csv"
+RUTA_REPLICAS = data_dir() / "figuras" / "fig52_replicas.csv"
+RUTA_Q0 = data_dir() / "figuras" / "fig52_q0.csv"
 
 _DIM_NATIVA = {"circulo": 2, "anillo": 2, "dos_circulos": 2, "toro": 3,
                "disco": 2, "esfera": 3, "gaussiana": 2}

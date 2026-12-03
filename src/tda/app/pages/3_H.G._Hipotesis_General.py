@@ -12,9 +12,7 @@ NO usa μ_α ni regularización en el bucle (fuera de alcance).
 """
 
 import io
-import sys
 import zipfile
-from pathlib import Path
 
 import numpy as np
 import pandas as pd
@@ -28,6 +26,7 @@ from tda.simulation.he_protocols import (
     corrida_simp, barrido_he2, metricas_he2a,
     Q_LEVELS, TAU_CALIBRADO, SEED, FV, P_DEFECTO, RMIN_DEFECTO,
 )
+from tda.paths import data_path as _data_path
 from tda.app.download_utils import download_button
 from tda.app.theme import responsive_style, methodology_expander, page_header
 
@@ -36,17 +35,6 @@ st.markdown(responsive_style(), unsafe_allow_html=True)
 
 Q_STAR_RANGO = (0.05, 0.10)
 DOMINIO = "Rectangular (viga en voladizo, 2:1)"
-
-
-def _project_root() -> Path:
-    """Raíz del proyecto en desarrollo o carpeta del .exe en modo frozen."""
-    if getattr(sys, "frozen", False):
-        return Path(sys.executable).parent
-    return Path(__file__).resolve().parents[4]
-
-
-def _data_path(*parts: str) -> Path:
-    return _project_root().joinpath("data", *parts)
 
 # ── Header + hipótesis general (§1.5) ────────────────────────────────
 st.markdown(page_header("H.G. — Hipótesis General", "Ejecuta H.E.1 y H.E.2 y sintetiza los veredictos"),

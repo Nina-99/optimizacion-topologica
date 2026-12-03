@@ -23,6 +23,7 @@ from ripser import ripser
 
 from tda.analysis.estabilidad_dimensional import diagramas_finitos
 from tda.core.topology import bottleneck_distance
+from tda.paths import data_dir
 from tda.processing.sampling import compute_diameter, generar_corregida
 
 N_TRUNC = 400
@@ -35,8 +36,7 @@ NUBE_TRUNC = "circulo"
 _MODOS = {f"truncado (ε ≤ {EPS_TRUNC}, barras infinitas descartadas)": EPS_TRUNC,
           "completo (sin truncar)": np.inf}
 
-_PROJECT_ROOT = Path(__file__).resolve().parents[3]
-RUTA_TRUNCAMIENTO = _PROJECT_ROOT / "data" / "figuras" / "fig53_truncamiento.csv"
+RUTA_TRUNCAMIENTO = data_dir() / "figuras" / "fig53_truncamiento.csv"
 
 
 def _dgms(puntos: np.ndarray, thresh: float):

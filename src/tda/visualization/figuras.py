@@ -41,8 +41,9 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from matplotlib.ticker import FuncFormatter
 
-PROJECT_ROOT = Path(__file__).resolve().parents[3]
-OUT_DIR = PROJECT_ROOT / "data" / "figuras"
+from tda.paths import data_dir
+
+OUT_DIR = data_dir() / "figuras"
 
 # Estilo serif sobrio (impresión de tesis)
 plt.rcParams.update({
