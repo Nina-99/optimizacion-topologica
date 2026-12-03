@@ -12,6 +12,7 @@ NO usa μ_α ni regularización en el bucle (fuera de alcance).
 """
 
 import io
+import sys
 import zipfile
 from pathlib import Path
 
@@ -35,6 +36,17 @@ st.markdown(responsive_style(), unsafe_allow_html=True)
 
 Q_STAR_RANGO = (0.05, 0.10)
 DOMINIO = "Rectangular (viga en voladizo, 2:1)"
+
+
+def _project_root() -> Path:
+    """Raíz del proyecto en desarrollo o carpeta del .exe en modo frozen."""
+    if getattr(sys, "frozen", False):
+        return Path(sys.executable).parent
+    return Path(__file__).resolve().parents[4]
+
+
+def _data_path(*parts: str) -> Path:
+    return _project_root().joinpath("data", *parts)
 
 # ── Header + hipótesis general (§1.5) ────────────────────────────────
 st.markdown(page_header("H.G. — Hipótesis General", "Ejecuta H.E.1 y H.E.2 y sintetiza los veredictos"),
@@ -102,8 +114,8 @@ if ejecutar:
                                        "origen": origen_he1}
 
         # ── H.E.2a/b: base + barrido (CSV o corrida) ─────────────────
-        ruta_val = Path("data/validacion_HE2_corregida.csv")
-        ruta_bar = Path("data/barrido_HE2b.csv")
+        ruta_val = _data_path("validacion_HE2_corregida.csv")
+        ruta_bar = _data_path("barrido_HE2b.csv")
         if usar_cache and ruta_val.exists() and ruta_bar.exists():
             st.write("⚡ H.E.2a/b cargadas desde `validacion_HE2_corregida.csv` "
                      "y `barrido_HE2b.csv`.")
@@ -389,11 +401,10 @@ st.subheader("🧪 Reproducibilidad — compuerta F6")
 st.caption("Reejecuta la configuración canónica (semilla 42) y la compara con los CSV versionados en "
            "`data/`. La igualdad demuestra que el estudio es reproducible desde cero.")
 if st.button("▶ Reproducir desde semilla y comparar con los CSV", key="btn_f6"):
-    import os as _os
     m_chk = corrida_simp(60, 30, P_DEFECTO, RMIN_DEFECTO, max_iter=300)
     met_chk = metricas_he2a(m_chk, fV=FV, max_iter=300)
-    ruta = _os.path.join("data", "validacion_HE2_corregida.csv")
-    if _os.path.exists(ruta):
+    ruta = _data_path("validacion_HE2_corregida.csv")
+    if ruta.exists():
         dfchk = pd.read_csv(ruta)
         c_u2 = float(met_chk["c_unif"])
         c_s2 = float(met_chk["c_bin"])
